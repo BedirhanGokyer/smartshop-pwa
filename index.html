@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4338ca">
+  <meta name="description" content="API destekli ürün kataloğu uygulaması">
+  <title>SmartShop PWA</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>SmartShop</h1>
+    <p>Akıllı Ürün Kataloğu</p>
+    <div class="header-actions">
+      <button id="themeToggleBtn" type="button" aria-label="Tema değiştir">
+        🌙 Koyu Tema
+      </button>
+      <button id="installBtn" type="button" hidden>
+        Uygulamayı Yükle
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <div id="connectionStatus" class="status" role="status"></div>
+    <div class="search-area">
+      <input type="search" id="searchInput" aria-label="Ürün ara" placeholder="Ürün ara...">
+      <button id="refreshBtn" type="button">
+        Yenile
+      </button>
+    </div>
+    <div class="filter-area" id="filterArea">
+      <select id="categoryFilter" aria-label="Kategoriye göre filtrele">
+        <option value="all">Tüm Kategoriler</option>
+      </select>
+      <select id="priceSort" aria-label="Fiyata göre sırala">
+        <option value="default">Varsayılan Sıralama</option>
+        <option value="asc">Fiyat: Artan</option>
+        <option value="desc">Fiyat: Azalan</option>
+      </select>
+      <button id="favoritesFilterBtn" type="button" class="filter-toggle-btn" aria-pressed="false">
+        ♡ Favorilerim (0)
+      </button>
+    </div>
+    <p id="message" role="status">
+      Ürünler yükleniyor...
+    </p>
+    <section id="productList" class="product-grid"></section>
+    <section id="detailView" hidden>
+      <button id="backBtn" type="button">
+        ← Ürünlere Dön
+      </button>
+      <div id="productDetail"></div>
+    </section>
+  </main>
+  <footer>
+    SmartShop | PWA Laboratuvar Uygulaması
+  </footer>
+</body>
+</html>
